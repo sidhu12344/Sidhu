@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Shop - Education Only</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #222;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0f0;
+      border-bottom: 2px solid #0f0;
+    }
+    .status {
+      text-align: center;
+      margin: 10px;
+      color: #0f0;
+      font-weight: bold;
+    }
+    table {
+      width: 95%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #1b1b1b;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background: #333;
+      color: #0f0;
+    }
+    tr:nth-child(even) {
+      background: #222;
+    }
+    tr:nth-child(odd) {
+      background: #2a2a2a;
+    }
+    .buy-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .buy-btn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <header>COBRA CARD SHOP</header>
+  <div class="status">🟢 Status: Online</div>
+
+  <table>
+    <tr>
+      <th>Card Number</th>
+      <th>BIN</th>
+      <th>Expiry</th>
+      <th>Country</th>
+      <th>State</th>
+      <th>Action</th>
+    </tr>
+  </table>
+
+  <script>
+    const table = document.querySelector("table");
+    const countries = ["USA", "UK", "Canada", "India", "Germany", "France"];
+    const states = ["NY", "CA", "TX", "FL", "ON", "DL", "BE", "MH"];
+    
+    // Generate fake card number
+    function randomCard() {
+      let card = "4";
+      for (let i = 0; i < 15; i++) {
+        card += Math.floor(Math.random() * 10);
+      }
+      return card.replace(/(\d{4})(?=\d)/g, "$1 ");
+    }
+
+    for (let i = 1; i <= 100; i++) {
+      const row = document.createElement("tr");
+      
+      // Card Number
+      const cardCell = document.createElement("td");
+      cardCell.textContent = randomCard();
+      
+      // BIN with last 3 digits hidden
+      const binFull = Math.floor(400000 + Math.random() * 199999);
+      const binMasked = binFull.toString().slice(0,3) + "xxx";
+      const binCell = document.createElement("td");
+      binCell.textContent = binMasked;
+      
+      // Expiry
+      const expCell = document.createElement("td");
+      expCell.textContent = `${String(Math.floor(1 + Math.random() * 12)).padStart(2,"0")}/2${Math.floor(5 + Math.random() * 5)}`;
+      
+      // Country
+      const countryCell = document.createElement("td");
+      countryCell.textContent = countries[Math.floor(Math.random() * countries.length)];
+      
+      // State
+      const stateCell = document.createElement("td");
+      stateCell.textContent = states[Math.floor(Math.random() * states.length)];
+      
+      // Buy button
+      const buyCell = document.createElement("td");
+      const btn = document.createElement("a");
+      btn.href = "tg://resolve?domain=COBRA_966";  // Opens Telegram app directly
+      btn.className = "buy-btn";
+      btn.textContent = "BUY";
+      buyCell.appendChild(btn);
+
+      // Append all cells
+      row.appendChild(cardCell);
+      row.appendChild(binCell);
+      row.appendChild(expCell);
+      row.appendChild(countryCell);
+      row.appendChild(stateCell);
+      row.appendChild(buyCell);
+      
+      table.appendChild(row);
+    }
+  </script>
+
+</body>
+</html>
